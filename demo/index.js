@@ -27,43 +27,11 @@ const clip = new HTMLClip({
   },
 });
 
-const newEffect = new MyPlugin.MyEffect(
-  {
-    animatedAttrs: {
-      attr: "finalvalue",
-    },
-  },
-  {
-    selector: "#effect",
-    duration: 1000,
-  },
-);
-
-const newCombo = new MyPlugin.MyCombo(
-  {
-    // here goes your attrs
-  },
-  {
-    selector: "#combo",
-  },
-);
-
-const newHTMLClip = new MyPlugin.MyHTMLClip(
-  {
-    // here goes your attrs
-  },
-  {
-    selector: "#htmlclip",
-  },
-);
-
-const newCustomClip = new MyPlugin.Clip({
-  selector: "#myclip",
+const audio = new MyPlugin.DynamicAudio({
+  src: "https://kissmybutton.github.io/vaia-assets/portfolio-mock/bt.mp3",
+  startFrom: 10,
+  duration: 20000,
 });
 
-clip.addIncident(newEffect, 0);
-clip.addIncident(newCombo, 0);
-clip.addIncident(newHTMLClip, 0);
-clip.addIncident(newCustomClip, 0);
-
+clip.addIncident(audio, 0);
 new Player({ clip });

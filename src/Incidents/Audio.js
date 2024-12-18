@@ -1,5 +1,5 @@
 // eslint-disable-next-line no-unused-vars
-import { HTMLClip, JSX } from "@donkeyclip/motorcortex";
+import { AudioClip, AudioPlayback } from "@donkeyclip/motorcortex";
 
 /**
  * The purpose of extending the HTMLClip is to full, parametric
@@ -12,34 +12,27 @@ import { HTMLClip, JSX } from "@donkeyclip/motorcortex";
  * The buildTree method allows developers to define Incidents (of any plugin)
  * dynamically and position them on the Clip.
  */
-export default class MyHTMLClip extends HTMLClip {
-  get html() {
-    return <div>Test</div>;
-  }
-
-  get css() {
-    // just return the CSS you want to apply. It's totally isolated by
-    // its environment.
-    return `
-
-        `;
-  }
-
-  get fonts() {
-    // you can load google fonts on your clip by adding objects on the
-    // array it returns. Each object must have two keys:
-    // type: "google-font" and
-    // src: the src of the google font e.g.:
-    // https://fonts.googleapis.com/css2?family=Ubuntu:wght@500;700&display=swap
-    return [];
-  }
-
+export default class DynamicAudio extends AudioClip {
   get audioSources() {
     // You can load sounds here to use on your Clip. Check documentation for details
-    return [];
+    return [
+      {
+        src: this.attrs.src,
+        base64: false,
+        id: "my-mp3",
+      },
+    ];
   }
 
   buildTree() {
+    this.addIncident(
+      new AudioPlayback({
+        selector: "~#my-mp3",
+        startFrom: this.attrs.startFrom || 0,
+        duration: this.attrs.duration,
+      }),
+      0,
+    );
     // create any kind of either MotorCortex or any other plugin's Incident
     // and place it in your Clip's timeline by the use of this.addIncident
     // method
