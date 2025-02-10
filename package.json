@@ -1,6 +1,6 @@
 {
   "name": "@kissmybutton/motorcortex-dynamau",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Dynamic Audio Plugin for MotorCortex",
   "main": "dist/bundle.cjs.js",
   "module": "dist/bundle.esm.js",
@@ -10,6 +10,9 @@
   "repository": {
     "type": "git",
     "url": "Your git repo here"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "license": "MIT",
   "engines": {
@@ -40,7 +43,7 @@
     ]
   },
   "peerDependencies": {
-    "@donkeyclip/motorcortex": "7.5.4"
+    "@donkeyclip/motorcortex": "^9.5.6"
   },
   "devDependencies": {
     "@babel/cli": "^7.23.4",
