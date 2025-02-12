@@ -12,6 +12,11 @@ module.exports = {
     filename: "./bundle.js",
   },
 
+  resolve: {
+    mainFields: ['module', 'main', 'browser'], // This tells webpack which field to check first in package.json
+    extensions: ['.js', '.jsx']
+  },
+
   module: {
     rules: [
       {

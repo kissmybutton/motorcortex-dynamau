@@ -1,7 +1,8 @@
 import { HTMLClip, loadPlugin } from "@donkeyclip/motorcortex";
 import Player from "@donkeyclip/motorcortex-player";
-import MyPluginDefinition from "../dist/bundle.esm.js";
-const MyPlugin = loadPlugin(MyPluginDefinition);
+// import MyPluginDefinition from "../dist/bundle.esm.js";
+import DynamicAudio from "@kissmybutton/motorcortex-dynam-au";
+const MyPlugin = loadPlugin(DynamicAudio);
 
 const clip = new HTMLClip({
   html: `<div class="container">

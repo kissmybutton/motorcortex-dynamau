@@ -14,7 +14,7 @@ npm install motorcortex-dynamau
 
 ```javascript
 import { loadPlugin } from "@donkeyclip/motorcortex";
-import DynamauPlugin from "@kissmybutton/motorcortex-dynamau";
+import DynamauPlugin from "@kissmybutton/motorcortex-dynam-au;
 const Dynamau = loadPlugin(DynamauPlugin);
 
 const audio = new Dynamau.DynamicAudio({
